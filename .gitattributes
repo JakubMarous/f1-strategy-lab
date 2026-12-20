@@ -1,5 +1,5 @@
 * text=auto
-*.R text eol=lf
+*.R text=auto eol=lf
 *.csv -text
 *.png binary
 *.gz binary
