@@ -1,0 +1,8 @@
+* text=auto
+*.R text eol=lf
+*.csv -text
+*.png binary
+*.gz binary
+*.zip binary
+docs/index.html linguist-generated=true
+06_Outputs/** linguist-generated=true
