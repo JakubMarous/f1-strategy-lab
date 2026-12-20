@@ -1,0 +1,38 @@
+<section id="sim-panel" aria-label="Race simulator">
+  <div class="sim-heading">
+    <div><p class="overline" id="sim-phase">Starting grid</p><h1 id="sim-title">Race simulator</h1></div>
+    <div class="sim-track"><label>Circuit<select id="sim-circuit"></select></label><button id="sim-reset">New grid</button></div>
+  </div>
+  <div class="race-progress"><span id="sim-progress"></span></div>
+  <article id="sim-timeline">
+    <div class="lap-header"><strong id="sim-lap-number"></strong><div>
+      <button id="sim-next">Next lap</button> <button id="sim-live" hidden>Return to live lap</button>
+      <button id="sim-rewind">Reset race</button> <button id="sim-end">End race</button>
+    </div></div>
+    <input id="sim-slider" type="range" min="1" step="1" aria-label="Race lap">
+    <div id="sim-axis"></div><div id="sim-marks"></div>
+    <small id="sim-lap-detail"></small>
+  </article>
+  <article id="sim-events" class="event-bar">
+    <h2 id="sim-event-title">Race events · Lap 1</h2>
+    <div class="event-inputs">
+      <div><span class="event-label">Race control this lap</span><div id="sim-flags" class="sim-options"></div></div>
+      <div><span class="event-label">Track conditions</span><div id="sim-weather" class="sim-options"></div></div>
+    </div>
+    <details id="sim-rivals"><summary id="sim-rival-summary">Rivals pitting this lap</summary><div id="sim-rival-list"></div></details>
+  </article>
+  <div class="pit-wall">
+    <div class="pit-main">
+      <section class="pit-call" aria-live="polite">
+        <p id="sim-engineer"></p><h2 id="sim-call"></h2>
+        <div class="call-metrics" id="sim-metrics"></div><div id="sim-stints"></div><p id="sim-reason"></p>
+      </section>
+      <article id="sim-command"></article>
+      <details class="sim-history" id="sim-history" hidden><summary>Race log</summary><div id="sim-log"></div></details>
+    </div>
+    <article class="timing"><div class="timing-head"><h2 id="sim-timing-title">Starting grid</h2><span id="sim-count"></span></div>
+      <div class="scroll"><table><thead><tr><th>Pos</th><th>Driver</th><th>Tyre</th><th id="sim-gap-label">Team</th></tr></thead><tbody id="sim-field"></tbody></table></div>
+    </article>
+  </div>
+  <details class="sim-history"><summary>Simulation assumptions</summary><p id="sim-basis"></p></details>
+</section>

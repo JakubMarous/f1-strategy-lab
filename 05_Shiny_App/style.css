@@ -1,0 +1,127 @@
+:root{color-scheme:light}
+body{margin:0;background:#f4f3ee}
+.container-fluid:has(#lab){padding:0}
+#lab{--ink:#172e31;--muted:#526663;--rule:#ced8d2;--accent:#b34326;min-height:100vh;background:#f4f3ee;color:var(--ink);font:16px/1.5 "Barlow",Arial,sans-serif}
+#lab *{box-sizing:border-box}
+#lab [hidden]{display:none!important}
+#lab .mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px max(5vw,16px);background:#112e30;color:#fff}
+#lab .brand{font-size:20px;letter-spacing:-.04em;font-weight:650}
+#lab .brand b{font-style:italic;display:inline-block;background:#ffb95d;color:#112e30;font-size:23px;margin-right:8px;padding:0 7px;transform:skew(-8deg)}
+#lab nav{display:flex;gap:8px}
+#lab button,#lab select{font:inherit;cursor:pointer}
+#lab nav button{border:1px solid transparent;border-radius:4px;padding:7px 12px;color:#d4dedb;background:transparent;font-size:14px}
+#lab nav button[aria-pressed=true]{border-color:#688280;color:white;background:#254446}
+#lab button:focus-visible,#lab select:focus-visible{outline:3px solid #d37a1d;outline-offset:2px}
+#lab main{max-width:1390px;margin:auto;padding:26px max(4vw,16px) 20px}
+#lab .controls,#lab #case-controls{display:flex;align-items:end;flex-wrap:wrap;gap:10px 18px}
+#lab .controls{border-bottom:1px solid var(--rule);padding-bottom:18px}
+#lab label{font-weight:600;font-size:13px;color:var(--muted);margin:0}
+#lab select{display:block;color:var(--ink);font-size:15px;background:#fff;border:1px solid #b1c2b9;border-radius:4px;padding:7px 28px 7px 10px;margin-top:3px;max-width:100%}
+#lab h1,#lab h2,#lab h3{line-height:1.13;color:var(--ink);font-family:"Barlow",Arial,sans-serif}
+#lab h1{font-size:clamp(34px,4vw,62px);font-weight:730;letter-spacing:-.055em;margin:4px 0 16px}
+#lab h2{font-size:24px;letter-spacing:-.035em;font-weight:650;margin:0 0 8px}
+#lab h3{font-size:17px;margin:18px 0 5px}
+#lab p{margin:6px 0 12px}
+#lab .overline{font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin:24px 0 3px}
+#lab .note,#lab footer{font-size:14px;color:var(--muted)}
+#lab .metrics{display:flex;flex-wrap:wrap;gap:14px 36px;border-block:1px solid var(--rule);padding:12px 0;margin:16px 0 22px}
+#lab .metric b{display:block;font:600 25px/1.25 "Barlow",Arial,sans-serif;letter-spacing:-.04em}
+#lab .metric small{font-size:13px;color:var(--muted)}
+#lab .columns{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(255px,1fr);gap:22px}
+#lab article,#lab aside section,#lab .case-card{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:20px;min-width:0}
+#lab aside section{margin-bottom:14px}
+#lab #legend{display:flex;gap:6px 14px;flex-wrap:wrap;padding:6px 0 14px}
+#lab .key{font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
+#lab .chip{width:9px;height:9px;border-radius:2px;display:inline-block}
+#lab .SOFT{background:#c44743}#lab .MEDIUM{background:#e2af3c}#lab .HARD{background:#a3aeb4}#lab .SLICK{background:#74647f}#lab .INTERMEDIATE{background:#26815c}#lab .WET{background:#3974b5}#lab .UNKNOWN{background:repeating-linear-gradient(45deg,#c8c8c8,#c8c8c8 2px,#fff 2px,#fff 4px)}
+#lab .driver-row{display:flex;width:100%;align-items:center;gap:10px;border:0;border-top:1px solid #edf0ed;background:#fff;text-align:left;padding:5px 6px;font-size:13px;color:var(--ink)}
+#lab .driver-row:hover,#lab .driver-row[aria-pressed=true]{background:#eaf1ed}
+#lab .driver-row strong{min-width:44px;font-size:13px}
+#lab .lap-axis{display:grid;grid-template-columns:54px 1fr 1fr 1fr;padding:0 6px 4px;color:var(--muted);font-size:11px}
+#lab .lap-axis span:nth-child(3){text-align:center}
+#lab .lap-axis span:last-child{text-align:right}
+#lab .strip{display:grid;flex:1;background:#f6f7f5;height:12px;border-radius:2px;overflow:hidden}
+#lab .scroll{overflow-x:auto}
+#lab table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+#lab td,#lab th{padding:7px 8px;text-align:left;border-bottom:1px solid #dde4de;vertical-align:top}
+#lab th{font-weight:600;color:var(--muted);font-size:12px}
+#lab tr.selected{background:#eaf1ed}
+#lab .case-card{max-width:960px}
+#lab .case-card p{max-width:80ch}
+#lab footer{border-top:1px solid var(--rule);padding-top:10px;margin-top:25px;font-size:12px}
+@media(max-width:820px){#lab .columns{grid-template-columns:1fr}#lab aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}#lab article,#lab aside section,#lab .case-card{padding:15px}}
+@media(max-width:500px){#lab .mast{align-items:flex-start}#lab .controls{gap:8px}#lab select{font-size:14px}#lab main{padding-top:16px}#lab .metrics{gap:8px 18px}#lab th,#lab td{padding:5px}}
+
+/* The simulator keeps the next decision and the timing tower in one view. */
+#sim-timeline{margin-bottom:12px}
+#sim-timeline .lap-header,#sim-axis{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#sim-lap-number{font-size:clamp(28px,3vw,42px);line-height:1.15;font-variant-numeric:tabular-nums}
+#sim-panel #sim-slider{width:100%;margin-top:12px;cursor:pointer}
+#sim-axis,#sim-lap-detail{font-size:12px;color:var(--muted)}
+#sim-marks .lap-lane{display:grid;grid-template-columns:66px 1fr;align-items:center;gap:1px 5px;margin:4px 0;font-size:12px}
+#sim-marks .lap-lane small{grid-column:2;max-height:4em;overflow:auto}
+#sim-marks .lap-track{grid-column:1/-1;height:13px;background:#e6ebe7;position:relative}
+#sim-marks button[data-mark]{position:absolute;top:0;height:100%;padding:0;border:0;border-right:1px solid white;border-radius:0;background:#bc6e24}
+#sim-marks .lap-lane:nth-child(2) button{background:#587386}
+#sim-marks .lap-lane:nth-child(3) button{background:#17604e}
+#sim-panel button:disabled{opacity:.55;cursor:default}
+#sim-panel .sim-heading,#sim-panel .sim-track,#sim-panel .timing-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#sim-panel .overline{margin:0 0 4px}
+#sim-panel h1{margin-bottom:8px}
+#sim-panel .sim-track{align-items:flex-end;gap:8px}
+#sim-panel button{border:1px solid #abbcb5;border-radius:5px;background:#fff;color:#173b39;padding:7px 12px;font-weight:600;font-size:14px}
+#sim-panel button:hover,#sim-panel button[aria-pressed=true]{background:#e0ede6;border-color:#528578}
+#sim-panel button.primary{background:#124e47;border-color:#124e47;color:white}
+#sim-panel .race-progress{height:4px;background:#d7e1da;margin:15px 0 19px;border-radius:4px;overflow:hidden}
+#sim-panel .race-progress span{display:block;height:100%;background:#c66c25}
+#sim-panel .pit-wall{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(320px,1fr);gap:18px;align-items:start}
+#sim-panel .pit-main{display:grid;gap:12px;min-width:0}
+#sim-panel .pit-call{background:#163b3b;color:white;padding:20px 24px;border-radius:8px;border-top:4px solid #e6a658}
+#sim-engineer{font-weight:600;font-size:13px;color:#ffca88;letter-spacing:.03em}
+#lab #sim-call{color:white;font-size:clamp(28px,3vw,43px);margin:7px 0 16px}
+#sim-panel .call-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:12px 0;border-block:1px solid #426260}
+#sim-panel .call-metrics small,#sim-panel .call-metrics strong{display:block}
+#sim-panel .call-metrics small{font-size:12px;color:#c5d8d1}
+#sim-panel .call-metrics strong{font-size:19px}
+#sim-panel .stint-strip{display:flex;gap:3px;height:7px;margin:12px 0 4px}
+#sim-panel .stint-strip i{border-radius:1px}
+#sim-panel .stint-labels{font-size:12px;color:#e3ede8}
+#sim-panel #sim-reason{font-size:13px;color:#e3ede8;margin:12px 0 0}
+#sim-panel .sim-options,#sim-panel .sim-actions,#sim-rival-list{display:flex;gap:6px;flex-wrap:wrap}
+#sim-panel .sim-options label,#sim-rival-list label{border:1px solid #c9d4cd;border-radius:4px;padding:4px 8px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;color:#274741}
+#sim-panel input{accent-color:#12564f;margin:0}
+#sim-panel label:has(input:checked){background:#e3eee8;border-color:#548b77}
+#sim-panel .sim-field{margin:10px 0}
+#sim-panel .sim-field>span{display:block;font-size:12px;color:#445e56;font-weight:650;margin-bottom:4px}
+#sim-panel .sim-actions{margin-top:12px}
+#sim-panel .sim-jump{display:flex;align-items:center;gap:8px;margin-top:12px}
+#sim-panel .sim-jump input{width:4em;padding:5px;border:1px solid #abbcb5;border-radius:4px;font:inherit}
+#sim-panel summary{cursor:pointer;font-size:14px;font-weight:650}
+#sim-panel details[open] summary{margin-bottom:6px}
+#sim-panel #sim-rival-list{gap:4px}
+#sim-panel #sim-rival-list label{font-size:12px}
+#sim-panel .event-bar{padding:12px 18px;margin-bottom:12px}
+#sim-panel .event-bar h2{font-size:18px;margin-bottom:8px}
+#sim-panel .event-inputs{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end}
+#sim-panel .event-label{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-bottom:3px}
+#sim-panel #sim-rivals{margin-top:8px}
+#sim-panel .sim-history{padding:10px 14px;background:#fff;border:1px solid var(--rule);border-radius:6px;margin-top:8px}
+#sim-panel .sim-history p{font-size:13px}
+#sim-log{max-height:210px;overflow:auto}
+#sim-panel .timing-head span{font-size:12px;color:var(--muted)}
+#sim-panel .timing td{padding:4px 6px;font-size:13px;vertical-align:middle}
+#sim-panel .timing th{padding:4px 6px}
+#sim-panel .timing button{border:0;background:transparent;padding:0 2px;color:inherit;font-weight:700;font-size:13px}
+#sim-panel .team-line{display:inline-block;border-left:3px solid;padding-left:7px;font-weight:bold}
+#sim-panel .own-car{background:#deede5}
+#sim-panel .you{color:#285d50;font-size:9px;font-weight:700}
+#sim-panel .tyre-token{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#sim-panel .tyre-token i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #0002}
+@media(max-width:850px){#sim-panel .pit-wall{grid-template-columns:1fr}#sim-panel .timing{max-width:100%}}
+@media(min-width:1050px){
+  #sim-panel:has(#sim-events:not([hidden])) h1{font-size:clamp(34px,3.3vw,50px)}
+  #sim-panel .pit-wall:has(#sim-events:not([hidden])){grid-template-columns:minmax(0,1.8fr) minmax(325px,1fr)}
+  #sim-panel .pit-call,#sim-panel #sim-history{grid-column:1/-1}
+  #sim-panel #sim-command,#sim-panel #sim-events{padding:16px}
+}
+@media(max-width:550px){#lab nav{flex-wrap:wrap;gap:2px}#lab nav button{padding:5px 8px}#sim-panel .call-metrics{grid-template-columns:1fr 1fr}#sim-panel .pit-call{padding:15px}}

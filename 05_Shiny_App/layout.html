@@ -1,0 +1,16 @@
+<div id="lab">
+  <header class="mast"><div class="brand"><b>F1</b> Strategy Lab</div>
+    <nav aria-label="Workspace"><button id="sim-tab" aria-pressed="true">Race simulator</button><button id="archive-tab" aria-pressed="false">Race archive</button></nav>
+  </header>
+  <main>
+    <!-- simulator -->
+    <section id="archive-panel" hidden>
+      <div class="controls"><label>Season<select id="season"></select></label><label>Grand Prix<select id="race"></select></label></div>
+      <div id="race-head"></div>
+      <div class="columns"><article><h2>Tyres by lap</h2><p class="note">Select a driver for lap ranges and recorded pit entries.</p>
+        <div id="legend"></div><div id="field" aria-live="polite"></div></article>
+        <aside><section id="driver-detail"></section><section id="race-control"></section></aside></div>
+    </section>
+    <footer>Source data · OpenF1 and Jolpica F1</footer>
+  </main>
+</div>
