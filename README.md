@@ -2,9 +2,11 @@
 
 **Should you pit when the Safety Car comes out, or stay on track for another lap?** I built an interactive simulator around that decision using 77,826 driver laps from 70 Grands Prix in 2023–2025. R estimates tyre wear and time lost in the pits. JavaScript compares strategies as you change the race.
 
-**[Download the offline simulator](https://github.com/JakubMarous/f1-strategy-lab/raw/refs/heads/main/docs/index.html)** · [R analysis](main.R) · [Validation results](06_Outputs/Tables/Simulator_stop_validation.csv) · [Data sources](01_Research/Sources.md)
+[Download ZIP](https://github.com/JakubMarous/f1-strategy-lab/archive/refs/heads/main.zip) · [R analysis](main.R) · [Validation results](06_Outputs/Tables/Simulator_stop_validation.csv) · [Data sources](01_Research/Sources.md)
 
-Open the downloaded HTML file in a browser. Start as Verstappen in Bahrain, advance to lap 15, then tick **Safety Car** and mark **NOR** as pitting. Compare the next stop, tyre choice and projected position with the original plan. Each new grid is random.
+Extract the ZIP and open `docs/index.html` in your browser. No installation is required.
+
+**Try one decision.** Start as Verstappen in Bahrain, advance to lap 15, then tick **Safety Car** and mark **NOR** as pitting. Compare the next stop, tyre choice and projected position with the original plan. Each new grid is random.
 
 ![Simulated Bahrain race on lap 15. With the Safety Car out and Norris pitting, the engineer recommends a medium tyre and projects a return in P1.](06_Outputs/Charts/simulator.png)
 
